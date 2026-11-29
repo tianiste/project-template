@@ -52,7 +52,10 @@ account or repository settings, message other people, or publish credentials.
   - `{{path}}`: {{UI}}
 - Tests are not required; the owner tests manually. Do not add test suites. If a test is genuinely
   needed, keep it to one small focused case. Existing tests must still pass.
-- Do not launch subagents unless the owner explicitly asks.
+- Do not launch subagents or other agents unless the owner explicitly asks, or the session is the
+  orchestrator (see below).
+- Terminal: the owner uses herdr, not tmux. For interactive programs, dev servers or output to watch,
+  use the herdr skill (`herdr pane ...` in a `--no-focus` sibling pane) instead of tmux or background jobs.
 
 ### Git
 
@@ -73,6 +76,38 @@ brief (files, what done looks like, rules) instead of doing the work itself. A s
 `PROGRESS.md`; when its task is done it records it there and stops.
 
 - **Save on context.** Search first and read only the parts of large files a task needs.
+
+### Orchestrator mode
+
+When the owner starts a session as the orchestrator, it coordinates workers in herdr panes and
+does not implement milestone work itself. It uses the herdr skill and runs only inside herdr.
+
+- **Pick work.** Take the next task from `PROGRESS.md`. Ask the owner about plan and architecture
+  decisions as usual, before briefing a worker.
+- **Do it yourself if it's small:** one file, a few lines, no design choice. Delegate only work that
+  would fill your context. Batch small related fixes into one brief.
+- **Brief with what you already know** so the worker doesn't explore: exact paths and lines, the key
+  snippets, decisions already made, done criteria, and "follow AGENTS.md". The worker should be able
+  to start editing right away.
+- **Start a worker** in a sibling pane of the orchestrator, same cwd, without stealing focus:
+  `herdr pane split --current --direction right --cwd "$PWD" --no-focus`, wait for the shell prompt,
+  then `herdr agent start <name> --kind claude --pane <pane_id>` and
+  `herdr agent prompt <name> "<brief>" --wait`. Read the result with
+  `herdr agent read <name> --source recent-unwrapped --lines 200`.
+- **Model per task.** Mechanical tasks (renames, data updates, small fixes) run on a smaller model:
+  `herdr agent start <name> --kind claude --pane <pane_id> -- --model sonnet`. Design work keeps the default.
+- **Reuse a warm worker** for the next task in the same area (`herdr agent prompt <name> ...`). Start
+  a fresh one when switching areas or when its context is long; close panes you created when done.
+- **One worker at a time** by default. Parallel workers only for disjoint tasks and only with the
+  owner's OK, each in its own `herdr worktree create --branch <name> --no-focus`.
+- **Workers** read only the resume section of `PROGRESS.md` and their brief, commit and push their own
+  steps as usual, but do not edit `PROGRESS.md`. They end with a short report: what changed, how it
+  was checked, what the owner should test, blockers.
+- **The orchestrator owns the ledger.** It reviews each report (`git log`, the diff, the build), updates
+  `PROGRESS.md`, `docs/LIMITATIONS.md` and `docs/decisions.md`, then starts the next task.
+- **Blocked workers:** if `herdr agent get` shows `blocked` (an approval or a question), show the owner
+  and ask. Never answer it for them. A timeout doesn't prove a prompt wasn't delivered; read before
+  re-sending.
 - **The owner does the hands-on checks.** {{Never launch or control Minecraft. | Check web changes in
   the built-in browser (`.claude/launch.json`, config `{{name}}`) and the console.}} The owner does live
   API checks with a real key.

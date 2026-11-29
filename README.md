@@ -5,7 +5,7 @@ limitation docs.
 
 | File | Purpose |
 |------|---------|
-| `AGENTS.md` | Agent instructions: start here, autonomy, what to bring to the owner, working agreement, git, one task per chat, hard rules, attribution, secrets, handoff |
+| `AGENTS.md` | Agent instructions: start here, autonomy, what to bring to the owner, working agreement, git, one task per chat, orchestrator mode (herdr), hard rules, attribution, secrets, handoff |
 | `CLAUDE.md` | Imports `AGENTS.md` |
 | `PROGRESS.md` | Handoff and work ledger: resume section, milestones, verification status, sources, session log |
 | `docs/decisions.md` | Architecture and other decisions: options, recommendation, the owner's choice |
