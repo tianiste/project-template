@@ -76,6 +76,9 @@ brief (files, what done looks like, rules) instead of doing the work itself. A s
 `PROGRESS.md`; when its task is done it records it there and stops.
 
 - **Save on context.** Search first and read only the parts of large files a task needs.
+- **The owner does the hands-on checks.** {{Never launch or control Minecraft. | Check web changes in
+  the built-in browser (`.claude/launch.json`, config `{{name}}`) and the console.}} The owner does live
+  API checks with a real key.
 
 ### Orchestrator mode
 
@@ -108,9 +111,6 @@ does not implement milestone work itself. It uses the herdr skill and runs only 
 - **Blocked workers:** if `herdr agent get` shows `blocked` (an approval or a question), show the owner
   and ask. Never answer it for them. A timeout doesn't prove a prompt wasn't delivered; read before
   re-sending.
-- **The owner does the hands-on checks.** {{Never launch or control Minecraft. | Check web changes in
-  the built-in browser (`.claude/launch.json`, config `{{name}}`) and the console.}} The owner does live
-  API checks with a real key.
 
 ## Hard rules
 
@@ -149,7 +149,8 @@ Never put keys in source, docs, tests, Git, screenshots, logs or replies.
 `AGENTS.md` and `PROGRESS.md` are local working notes: git-ignored, kept on disk only, never
 committed. Edit them in place; commit only code and public docs.
 
-After every substantive increment, update `PROGRESS.md` with:
+After every substantive increment, update `PROGRESS.md` (in orchestrator mode the orchestrator does
+this, not the workers) with:
 1. What changed and what remains incomplete.
 2. How it was checked and what wasn't (build vs. browser vs. in-game/live check).
 3. New sources, decisions and blockers.
