@@ -10,6 +10,7 @@ limitation docs.
 | `PROGRESS.md` | Handoff and work ledger: resume section, milestones, verification status, sources, session log |
 | `docs/decisions.md` | Architecture and other decisions: options, recommendation, the owner's choice |
 | `docs/LIMITATIONS.md` | Known limitations |
+| `.claude/skills/herdr/` | Herdr skill (from `herdr --skill`; refresh with `herdr --skill > .claude/skills/herdr/SKILL.md`) |
 | `.gitignore` | Secrets and raw data; setup adds the local working notes |
 | `setup.ps1` | One-time setup after cloning (deletes itself) |
 
