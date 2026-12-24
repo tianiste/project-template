@@ -22,7 +22,8 @@ User instructions and actual environment permissions always take precedence.
 ### What to bring to the owner
 
 - **Plans: always ask about the key things.** Before starting a plan, ask the owner about the
-  decisions that shape it: scope, priorities, data sources, anything user-visible, and anything
+  decisions that shape it: scope, priorities, data sources, user-visible changes the task did not
+  specify, and anything
   that is costly to undo. Don't guess these and don't bury them inside the plan.
 - **Architecture: present, don't decide alone.** Present system architecture decisions to the
   owner before building on them: new components or services, data model and storage, external
@@ -39,11 +40,11 @@ account or repository settings, message other people, or publish credentials.
 
 ## Working agreement
 
-- Project: `D:\Projekti\{{FOLDER}}`; GitHub: `https://github.com/tianiste/{{REPO}}`.
+- GitHub: `https://github.com/tianiste/{{REPO}}`.
 - Stack: {{STACK_WITH_PINNED_VERSIONS, e.g. Minecraft 26.1.2 / Fabric / Java 25, or Vue 3 + TypeScript + Vite, or Laravel + Filament}}.
   Keep version pins in one place ({{gradle.properties / package.json / composer.json}}). Do not
   widen compatibility without validation.
-- Build: `{{BUILD_COMMAND}}`. **Done means it builds**, plus, for behaviour changes, a note in
+- Build: `{{BUILD_COMMAND}}`. **A task is finished when it builds**, plus, for behaviour changes, a note in
   `PROGRESS.md` of what the owner should check by hand.
 - Layout (where each kind of code goes):
   - `{{path}}`: {{data / rules}}
@@ -56,15 +57,16 @@ account or repository settings, message other people, or publish credentials.
   orchestrator (see below).
 - Terminal: the owner uses herdr, not tmux. For interactive programs, dev servers or output to watch,
   use the herdr skill (`herdr pane ...` in a `--no-focus` sibling pane) instead of tmux or background jobs.
+  This is the owner's standing request to use it. Outside herdr (`HERDR_ENV` is not 1), use background jobs.
 
 ### Git
+<!-- Alternative (SkyFlipper style): "Don't commit or push unless asked." -->
 
 - Inspect `git status` before editing. Preserve unrelated owner changes. Never force-push.
 - Commit small, often: commit each step as soon as it builds and push it right away, rather than
   batching a whole milestone into one push. Use `gh` for GitHub work (e.g. `gh run list` after a push).
-  <!-- Alternative (SkyFlipper style): "Don't commit or push unless asked." -->
 - Message format: `type(scope): text`, lowercase, imperative, no trailing period, e.g.
-  `feat(api): add price fetcher`, `fix(store): keep old saves loading`, `docs(progress): record live check`.
+  `feat(api): add price fetcher`, `fix(store): keep old saves loading`, `docs(limitations): record api gap`.
   Types: `feat`, `fix`, `refactor`, `perf`, `docs`, `build`, `chore`. The scope is the area changed
   (a component, `docs`, `build`, ...). One concern per commit.
 
@@ -146,8 +148,9 @@ Never put keys in source, docs, tests, Git, screenshots, logs or replies.
 
 ## Required handoff maintenance
 
-`AGENTS.md` and `PROGRESS.md` are local working notes: git-ignored, kept on disk only, never
-committed. Edit them in place; commit only code and public docs.
+Once `setup.ps1` has run, `AGENTS.md`, `CLAUDE.md` and `PROGRESS.md` are local working notes: git-ignored, kept on disk only, never
+committed. Edit them in place; commit only code and public docs. (While `setup.ps1` still exists, this is the
+template itself: these files are tracked, and the `{{...}}` placeholders stay unfilled.)
 
 After every substantive increment, update `PROGRESS.md` (in orchestrator mode the orchestrator does
 this, not the workers) with:
@@ -156,7 +159,8 @@ this, not the workers) with:
 3. New sources, decisions and blockers.
 4. The next concrete task and its acceptance criteria.
 
-Keep the top resume section short and actionable. Mark work done only when implemented and verified.
+Keep the top resume section short and actionable. Use the `PROGRESS.md` statuses:
+`built (not verified)` once it builds, `verified` only after it was checked by hand or live.
 Keep `docs/LIMITATIONS.md` current: add every new known limitation, remove fixed ones.
 Record non-obvious choices in `docs/decisions.md`.
 
