@@ -1,7 +1,7 @@
 # {{PROJECT_NAME}} progress
 
 <!-- Local working note: git-ignored, never committed. The handoff between sessions.
-     Every session reads this first and updates it before it stops. -->
+     Every session reads "Resume here" first and updates this file before it stops. -->
 
 ## Resume here
 
@@ -27,8 +27,8 @@
 ## Verification status
 
 <!-- Be exact about what was checked how. Never mark something verified that was only built. -->
-| Area | Build | Browser / in-game (owner) | Live API (owner, real key) |
-|------|-------|---------------------------|----------------------------|
+| Area | Build | By hand (owner) | Live API (owner, real key) |
+|------|-------|-----------------|----------------------------|
 | {{...}} | ✓ | not checked | not checked |
 
 ## Sources and references
@@ -38,7 +38,7 @@
 
 ## Session log
 
-<!-- One entry per session, newest first. -->
+<!-- One entry per session, newest first. Keep the last 5: move lasting facts to the sections above, delete the rest. -->
 ### {{YYYY-MM-DD}}: {{task}}
 - Changed: {{what}}
 - Checked: {{how}}; not checked: {{what}}
