@@ -1,31 +1,39 @@
 # Project template
 
-Starting point for a new project: agent instructions, the progress ledger and the decision and
-limitation docs.
+Starting point for a new project of any stack: agent instructions, a progress ledger, and decision and limitation
+docs.
 
 | File | Purpose |
 |------|---------|
-| `AGENTS.md` | Agent instructions: start here, autonomy, what to bring to the owner, working agreement, git, one task per chat, orchestrator mode (herdr), hard rules, attribution, secrets, handoff |
+| `AGENTS.md` | Agent instructions, loaded every session, so it holds only what every task needs |
 | `CLAUDE.md` | Imports `AGENTS.md` |
-| `PROGRESS.md` | Handoff and work ledger: resume section, milestones, verification status, sources, session log |
+| `PROGRESS.md` | Handoff between sessions: resume section, milestones, verification status, sources, session log |
 | `docs/decisions.md` | Architecture and other decisions: options, recommendation, the owner's choice |
 | `docs/LIMITATIONS.md` | Known limitations |
-| `.claude/skills/herdr/` | Herdr skill (from `herdr --skill`; refresh with `herdr --skill > .claude/skills/herdr/SKILL.md`) |
-| `.gitignore` | Secrets and raw data; setup adds the local working notes |
-| `setup.ps1` | One-time setup after cloning (deletes itself) |
+| `.claude/skills/orchestrate/` | Coordinating worker agents in herdr; loaded only when used |
+| `.claude/skills/herdr/` | Herdr skill (refresh with `herdr --skill > .claude/skills/herdr/SKILL.md`) |
+| `setup.sh`, `setup.ps1` | One-time setup after cloning; they delete themselves |
 
 ## Use it
 
-Clone it into a new folder, then run setup inside that folder:
-
-```powershell
+```bash
 git clone https://github.com/tianiste/project-template my-project
+cd my-project
+./setup.sh "My Project"        # Windows: .\setup.ps1 -Name "My Project"
 ```
 
-```powershell
-cd my-project; .\setup.ps1 -Name "My Project" -Build "npm run build"
-```
+Setup fills the project name, git-ignores the agent files, and points `origin` at `my-project` under the same
+account. Commit, then start an agent: it fills the remaining placeholders from the code and asks about the rest.
 
-Then point the repo at the new project's remote (`git remote set-url origin ...`, or delete
-`.git` and `git init` for a fresh history), fill the remaining `{{...}}` placeholders the script
-lists, and commit.
+The agent files are not in Git after setup, so copy them yourself to another machine or worktree.
+
+## Optional project rules
+
+Copy any that apply into "Project rules" in `AGENTS.md`:
+
+- Third-party tools are comparison evidence only: don't scrape their output, call their internal endpoints or copy
+  their values.
+- No automation of gameplay or trading: the product advises, it does not act.
+- Never block the UI or game thread: network, disk and heavy work run off it.
+- Never launch or control the game; the owner does in-game checks.
+- The owner does live API checks with a real key.
