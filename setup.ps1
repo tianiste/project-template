@@ -5,7 +5,7 @@ Turns a fresh copy of this template into a project.
   .\setup.ps1 -Name "My Project" -Repo my-project -Build "npm run build"
 
 What it does:
-  - fills {{PROJECT_NAME}}, {{REPO}}, {{FOLDER}} and {{BUILD_COMMAND}} in AGENTS.md and PROGRESS.md
+  - fills {{PROJECT_NAME}}, {{REPO}} and {{BUILD_COMMAND}} in AGENTS.md and PROGRESS.md
   - replaces this README with a one-line project README
   - adds AGENTS.md, CLAUDE.md and PROGRESS.md to .gitignore and stops tracking them
     (they are local working notes, never committed in a real project)
@@ -29,7 +29,7 @@ function Write-Utf8([string]$path, [string]$text) {
 foreach ($file in 'AGENTS.md', 'PROGRESS.md') {
     $path = Join-Path $root $file
     $text = [System.IO.File]::ReadAllText($path, $utf8)
-    $text = $text.Replace('{{PROJECT_NAME}}', $Name).Replace('{{REPO}}', $Repo).Replace('{{FOLDER}}', $folder)
+    $text = $text.Replace('{{PROJECT_NAME}}', $Name).Replace('{{REPO}}', $Repo)
     if ($Build -ne '') { $text = $text.Replace('{{BUILD_COMMAND}}', $Build) }
     Write-Utf8 $path $text
 }
